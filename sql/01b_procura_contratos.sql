@@ -72,3 +72,52 @@ EXCEPTION
         RETURN 1;
 END;
 /
+
+-- =============================================================
+-- TESTES
+-- =============================================================
+
+-- Teste 1: caso do enunciado
+-- Esperado: Retorno: 0 e 11 contratos (Portugal, Castelo Branco, Covilhã)
+DECLARE
+    v_ret NUMBER;
+BEGIN
+    v_ret := Procura_Contratos_Concelho('Castelo Branco', 'Covilhã');
+    DBMS_OUTPUT.PUT_LINE('Teste 1 - Retorno: ' || v_ret);
+END;
+/
+SELECT COUNT(*) AS n_contratos FROM RESULTADO_LOCALIZACAO;
+
+-- Teste 2: minúsculas
+-- Esperado: Retorno: 0 e os mesmos 11 contratos
+DECLARE
+    v_ret NUMBER;
+BEGIN
+    v_ret := Procura_Contratos_Concelho('castelo branco', 'covilhã');
+    DBMS_OUTPUT.PUT_LINE('Teste 2 - Retorno: ' || v_ret);
+END;
+/
+SELECT COUNT(*) AS n_contratos FROM RESULTADO_LOCALIZACAO;
+
+-- Teste 3: chamar duas vezes seguidas (o DELETE limpa antes)
+-- Esperado: 11 contratos e não 22 (a tabela não acumula)
+DECLARE
+    v_ret NUMBER;
+BEGIN
+    v_ret := Procura_Contratos_Concelho('Castelo Branco', 'Covilhã');
+    v_ret := Procura_Contratos_Concelho('Castelo Branco', 'Covilhã');
+    DBMS_OUTPUT.PUT_LINE('Teste 3 - Retorno: ' || v_ret);
+END;
+/
+SELECT COUNT(*) AS n_contratos FROM RESULTADO_LOCALIZACAO;
+
+-- Teste 4: concelho inexistente
+-- Esperado: Retorno: 1 e tabela vazia (0 contratos)
+DECLARE
+    v_ret NUMBER;
+BEGIN
+    v_ret := Procura_Contratos_Concelho('Castelo Branco', 'Concelho Inexistente');
+    DBMS_OUTPUT.PUT_LINE('Teste 4 - Retorno: ' || v_ret);
+END;
+/
+SELECT COUNT(*) AS n_contratos FROM RESULTADO_LOCALIZACAO;
