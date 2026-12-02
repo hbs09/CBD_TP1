@@ -30,47 +30,43 @@ BEGIN
 END;
 /
 
--- TESTE 1
-SELECT id_contrato, objeto, preco_contratual
-FROM CONTRATO
-FETCH FIRST 1 ROWS ONLY;
+-- TESTES (contrato 12026866, preço 120310)
 
-UPDATE CONTRATO
-SET preco_contratual = preco_contratual + 100
+-- Teste 1: preço diferente
+-- Esperado: 1 registo (120310 -> 120410) com data e hora
+UPDATE CONTRATO SET preco_contratual = preco_contratual + 100
+WHERE id_contrato = 12026866;
+
+SELECT id_contrato, preco_antigo, novo_preco,
+       TO_CHAR(data_alteracao, 'DD-MM-YYYY HH24:MI:SS') AS data_alteracao
+FROM REGISTA_ALTERACOES_PRECOS;
+ROLLBACK;
+
+-- Teste 2: mesmo preço
+-- Esperado: no rows selected
+UPDATE CONTRATO SET preco_contratual = preco_contratual
 WHERE id_contrato = 12026866;
 
 SELECT * FROM REGISTA_ALTERACOES_PRECOS;
 ROLLBACK;
 
--- TESTE 2
-
-UPDATE CONTRATO 
-SET preco_contratual = preco_contratual
-WHERE id_contrato = 12026866;
-
-
-SELECT * FROM REGISTA_ALTERACOES_PRECOS;
-ROLLBACK;
-
---TESTE 3
-
-UPDATE CONTRATO
-SET objeto = objeto || '(teste)'
-WHERE id_contrato = 12026866;
-
-
-SELECT * FROM REGISTA_ALTERACOES_PRECOS;
-ROLLBACK;
-
---TESTE 4
-
-DELETE FROM CONTRATO
+-- Teste 3: altera outra coluna
+-- Esperado: no rows selected
+UPDATE CONTRATO SET objeto = objeto || ' (teste)'
 WHERE id_contrato = 12026866;
 
 SELECT * FROM REGISTA_ALTERACOES_PRECOS;
 ROLLBACK;
 
+-- Teste 4: remoção (também dispara o trigger do 2a)
+-- Esperado: 1 registo com novo_preco NULL
+DELETE FROM CONTRATO WHERE id_contrato = 12026866;
 
--- CONFRIMAR O ROLLBACK
+SELECT id_contrato, preco_antigo, novo_preco,
+       TO_CHAR(data_alteracao, 'DD-MM-YYYY HH24:MI:SS') AS data_alteracao
+FROM REGISTA_ALTERACOES_PRECOS;
+ROLLBACK;
 
+-- Confirmar o ROLLBACK
+-- Esperado: 1 (o contrato voltou)
 SELECT COUNT(*) FROM CONTRATO WHERE id_contrato = 12026866;
