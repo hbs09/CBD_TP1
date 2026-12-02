@@ -13,7 +13,7 @@ CREATE OR REPLACE PROCEDURE Resumo_Entidade (p_nome IN VARCHAR2) IS
         SELECT id_entidade, designacao, identificador_fiscal
         FROM C##_TP1_2627.ENTIDADE
         WHERE INSTR(UPPER(designacao), UPPER(p_nome)) > 0
-        ORDER BY id_entidade;
+        ORDER BY designacao;
 BEGIN
     FOR r_entidade IN c_entidades LOOP
         DBMS_OUTPUT.PUT_LINE('Entidade: ' || r_entidade.designacao);
