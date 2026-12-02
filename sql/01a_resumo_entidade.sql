@@ -66,3 +66,29 @@ BEGIN
     END IF;
 END;
 /
+
+-- =============================================================
+-- TESTES
+-- =============================================================
+
+-- Teste 1: entidade do enunciado
+-- Esperado: Município de Castelo Branco em 1.º, ID 2007, NIF 501143530,
+--           7 contratos, 637.252,34 como adjudicante, 0 / 0,00 como adjudicatário
+BEGIN
+    Resumo_Entidade('Castelo Branco');
+END;
+/
+
+-- Teste 2: minúsculas (INSTR + UPPER ignoram maiúsculas)
+-- Esperado: o mesmo resultado do teste 1
+BEGIN
+    Resumo_Entidade('castelo branco');
+END;
+/
+
+-- Teste 3: nome inexistente
+-- Esperado: mensagem "Não foram encontradas entidades com ..."
+BEGIN
+    Resumo_Entidade('XYZ inexistente');
+END;
+/
