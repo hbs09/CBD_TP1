@@ -14,12 +14,50 @@ CREATE OR REPLACE PROCEDURE Resumo_Entidade (p_nome IN VARCHAR2) IS
         FROM C##_TP1_2627.ENTIDADE
         WHERE INSTR(UPPER(designacao), UPPER(p_nome)) > 0
         ORDER BY designacao;
+
+    v_total       NUMBER;   -- contratos distintos
+    v_n_adj       NUMBER;   -- nº como adjudicante
+    v_valor_adj   NUMBER;   -- valor como adjudicante
+    v_n_atario    NUMBER;   -- nº como adjudicatário
+    v_valor_atario NUMBER;  -- valor como adjudicatário
 BEGIN
     FOR r_entidade IN c_entidades LOOP
+        -- Total de contratos distintos (a entidade pode repetir-se no mesmo contrato)
+        SELECT COUNT(DISTINCT id_contrato)
+        INTO v_total
+        FROM C##_TP1_2627.CONTRATO_ENTIDADE
+        WHERE id_entidade = r_entidade.id_entidade;
+
+        -- Como ADJUDICANTE (IN evita somar o mesmo contrato duas vezes)
+        SELECT COUNT(*), NVL(SUM(preco_contratual), 0)
+        INTO v_n_adj, v_valor_adj
+        FROM C##_TP1_2627.CONTRATO
+        WHERE id_contrato IN (SELECT id_contrato
+                              FROM C##_TP1_2627.CONTRATO_ENTIDADE
+                              WHERE id_entidade = r_entidade.id_entidade
+                              AND papel = 'ADJUDICANTE');
+
+        -- Como ADJUDICATARIO
+        SELECT COUNT(*), NVL(SUM(preco_contratual), 0)
+        INTO v_n_atario, v_valor_atario
+        FROM C##_TP1_2627.CONTRATO
+        WHERE id_contrato IN (SELECT id_contrato
+                              FROM C##_TP1_2627.CONTRATO_ENTIDADE
+                              WHERE id_entidade = r_entidade.id_entidade
+                              AND papel = 'ADJUDICATARIO');
+
         DBMS_OUTPUT.PUT_LINE('Entidade: ' || r_entidade.designacao);
         DBMS_OUTPUT.PUT_LINE('ID: ' || r_entidade.id_entidade ||
                              ' | Identificador fiscal: ' ||
                              NVL(r_entidade.identificador_fiscal, '-'));
+        DBMS_OUTPUT.PUT_LINE('Total de contratos distintos: ' || v_total);
+        DBMS_OUTPUT.PUT_LINE('Como adjudicante: ' || v_n_adj || ' contratos');
+        DBMS_OUTPUT.PUT_LINE('Valor dos contratos como adjudicante: ' ||
+            TO_CHAR(v_valor_adj, 'FM999G999G999G990D00', 'NLS_NUMERIC_CHARACTERS='',.'''));
+        DBMS_OUTPUT.PUT_LINE('Como adjudicatário: ' || v_n_atario || ' contratos');
+        DBMS_OUTPUT.PUT_LINE('Valor dos contratos como adjudicatário: ' ||
+            TO_CHAR(v_valor_atario, 'FM999G999G999G990D00', 'NLS_NUMERIC_CHARACTERS='',.'''));
+        DBMS_OUTPUT.PUT_LINE('----------------------------------------');
     END LOOP;
 END;
 /
