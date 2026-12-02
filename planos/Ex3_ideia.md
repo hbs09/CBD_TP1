@@ -1,5 +1,7 @@
 # Ex. 3 — Monitorização de ajustes diretos
 
+> **Atualização 2/dez:** nome do pacote = `PKG_MONITORIZACAO`; `Gerar_Alertas` **sem parâmetros**; o pacote lê das **cópias**. Guia detalhado do 3a: [`Guia_3a_Eduardo.md`](Guia_3a_Eduardo.md).
+
 > Ideia aprovada pelos três. Este ficheiro explica **o problema**, **a solução** e **quem faz o quê**.
 > Prazo: tudo no repositório e testado até **3/dez à noite** · entrega **4/dez de manhã**.
 
@@ -44,7 +46,7 @@ Um sistema que **deteta e regista automaticamente** os pares entidade → empres
    CONTRATO_ENTIDADE  ──(nova adjudicação)──►  TRIGGER (3b)
                                                   │ chama
                                                   ▼
-                                    PKG_AJUSTE_DIRETO (3a)
+                                    PKG_MONITORIZACAO (3a)
                                     • calcula o acumulado
                                     • compara com PARAMETRO_LIMITE
                                     • regista em ALERTA_AJUSTE_DIRETO
@@ -61,14 +63,14 @@ Um sistema que **deteta e regista automaticamente** os pares entidade → empres
 
 > O pacote lê das **nossas cópias** (`CONTRATO`, `CONTRATO_ENTIDADE`, `PROCEDIMENTO`, `CONTRATO_TIPO_CONTRATO`) para os testes verem os dados inseridos. `TIPO_PROCEDIMENTO` e `ENTIDADE` lêem-se do professor (`C##_TP1_2627.`).
 
-### 3a — Pacote `PKG_AJUSTE_DIRETO` (Eduardo)
+### 3a — Pacote `PKG_MONITORIZACAO` (Eduardo)
 
 **Especificação proposta** (o que o trigger do Henrique vai usar — combinar antes de mudar):
 
 | Subprograma | Tipo | O que faz |
 |---|---|---|
 | `e_parametro_invalido` | exceção pública | lançada quando o grupo não existe ou os parâmetros são inválidos |
-| `Limite(p_grupo)` | função **privada** | devolve o limite do grupo; lança `e_parametro_invalido` se não existir |
+| `Ler_Parametros(p_grupo, p_limite OUT, p_anos OUT)` | procedimento **privado** | lê limite e janela de `PARAMETRO_LIMITE`; lança `e_parametro_invalido` se o grupo não existir |
 | `Grupo_Contrato(p_id_contrato)` | função pública | `'OBRAS'` se algum tipo do contrato for de obras (tipos 2 e 7), senão `'BENS_SERVICOS'` |
 | `Valor_Acumulado(p_id_adjudicante, p_id_adjudicatario, p_grupo, p_ano)` | função pública | soma dos ajustes diretos do par, nesse grupo, entre `p_ano − 2` e `p_ano` |
 | `Relatorio_Concentracao(p_id_adjudicante)` | procedimento público | lista (`DBMS_OUTPUT`) as empresas contratadas por ajuste direto por essa entidade: nº de contratos, valor e % do total |
@@ -80,7 +82,7 @@ O que isto mostra ao professor (complexidade): especificação + corpo, subprogr
 
 ```
 AFTER INSERT OR UPDATE ON CONTRATO_ENTIDADE   (por instrução, sem FOR EACH ROW)
-→ chama PKG_AJUSTE_DIRETO.Gerar_Alertas
+→ chama PKG_MONITORIZACAO.Gerar_Alertas
 ```
 
 **Porquê por instrução:** um trigger de linha na `CONTRATO_ENTIDADE` precisaria de ler a própria `CONTRATO_ENTIDADE` → erro de **tabela mutante** (`ORA-04091`). O trigger por instrução pode consultá-la sem erro. A solução do professor para a mutação (`PRAGMA AUTONOMOUS_TRANSACTION`) tem problemas que ele próprio refere nos slides, por isso evitamo-la por desenho.
