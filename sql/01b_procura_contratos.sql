@@ -1,14 +1,8 @@
--- =============================================================
--- TP1 CBD · Ex. 1b — Procura_Contratos_Concelho
--- Autor: David
--- Descrição: regista em RESULTADO_LOCALIZACAO os contratos executados
---            no distrito/concelho indicados; devolve 0 (encontrou) ou 1
--- Depende de: C##_TP1_2627.CONTRATO, CONTRATO_LOCAL_EXECUCAO,
---             LOCAL_EXECUCAO; RESULTADO_LOCALIZACAO (00_setup.sql)
--- Assumimos que: descricao = "Pais, Distrito, Concelho" com um espaço
---   depois de cada vírgula; descrições sem concelho são ignoradas;
---   a comparação ignora maiúsculas mas não acentos ("Braganca" ≠ "Bragança")
--- =============================================================
+-- Ex. 1b - Procura_Contratos_Concelho
+-- Regista em RESULTADO_LOCALIZACAO os contratos do distrito/concelho indicados (0 = encontrou, 1 = não encontrou ou erro)
+-- Assumimos que: descricao = "Pais, Distrito, Concelho" com um espaço depois de cada vírgula;
+-- descrições sem concelho são ignoradas; a comparação ignora maiúsculas mas não acentos
+
 SET SERVEROUTPUT ON;
 
 CREATE OR REPLACE FUNCTION Procura_Contratos_Concelho (p_distrito IN VARCHAR2,
