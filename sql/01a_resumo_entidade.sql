@@ -2,7 +2,6 @@
 -- Mostra, para cada entidade encontrada, o nº e valor dos contratos por papel
 
 SET SERVEROUTPUT ON;
-SET SERVEROUTPUT ON;
 
 CREATE OR REPLACE PROCEDURE Resumo_Entidade (p_nome IN VARCHAR2) IS
     -- Entidades cujo nome contém p_nome (sem distinguir maiúsculas)
@@ -59,7 +58,7 @@ BEGIN
             TO_CHAR(v_valor_atario, 'FM999G999G999G990D00', 'NLS_NUMERIC_CHARACTERS='',.'''));
         DBMS_OUTPUT.PUT_LINE('----------------------------------------');
     END LOOP;
-        IF v_encontradas = 0 THEN
+    IF v_encontradas = 0 THEN
         DBMS_OUTPUT.PUT_LINE('Não foram encontradas entidades com "' || p_nome || '".');
     END IF;
 END;
