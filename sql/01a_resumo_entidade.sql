@@ -20,9 +20,11 @@ CREATE OR REPLACE PROCEDURE Resumo_Entidade (p_nome IN VARCHAR2) IS
     v_valor_adj   NUMBER;   -- valor como adjudicante
     v_n_atario    NUMBER;   -- nº como adjudicatário
     v_valor_atario NUMBER;  -- valor como adjudicatário
+    v_encontradas NUMBER := 0;  -- nº de entidades encontradas
 BEGIN
     FOR r_entidade IN c_entidades LOOP
         -- Total de contratos distintos (a entidade pode repetir-se no mesmo contrato)
+        v_encontradas := v_encontradas + 1;
         SELECT COUNT(DISTINCT id_contrato)
         INTO v_total
         FROM C##_TP1_2627.CONTRATO_ENTIDADE
@@ -59,5 +61,8 @@ BEGIN
             TO_CHAR(v_valor_atario, 'FM999G999G999G990D00', 'NLS_NUMERIC_CHARACTERS='',.'''));
         DBMS_OUTPUT.PUT_LINE('----------------------------------------');
     END LOOP;
+        IF v_encontradas = 0 THEN
+        DBMS_OUTPUT.PUT_LINE('Não foram encontradas entidades com "' || p_nome || '".');
+    END IF;
 END;
 /
