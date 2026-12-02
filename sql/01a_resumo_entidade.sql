@@ -1,10 +1,7 @@
--- =============================================================
--- TP1 CBD · Ex. 1a — Resumo_Entidade
--- Autor: David
--- Descrição: mostra, para cada entidade cujo nome contém o texto
---            pesquisado, o nº e valor dos contratos por papel
--- Depende de: C##_TP1_2627.ENTIDADE, CONTRATO_ENTIDADE, CONTRATO
--- =============================================================
+-- Ex. 1a - Resumo_Entidade
+-- Mostra, para cada entidade encontrada, o nº e valor dos contratos por papel
+
+SET SERVEROUTPUT ON;
 SET SERVEROUTPUT ON;
 
 CREATE OR REPLACE PROCEDURE Resumo_Entidade (p_nome IN VARCHAR2) IS
@@ -23,8 +20,9 @@ CREATE OR REPLACE PROCEDURE Resumo_Entidade (p_nome IN VARCHAR2) IS
     v_encontradas NUMBER := 0;  -- nº de entidades encontradas
 BEGIN
     FOR r_entidade IN c_entidades LOOP
-        -- Total de contratos distintos (a entidade pode repetir-se no mesmo contrato)
         v_encontradas := v_encontradas + 1;
+
+        -- Total de contratos distintos (a entidade pode repetir-se no mesmo contrato)
         SELECT COUNT(DISTINCT id_contrato)
         INTO v_total
         FROM C##_TP1_2627.CONTRATO_ENTIDADE
