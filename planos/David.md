@@ -1,5 +1,8 @@
 # Plano — David
 
+> ⚠️ **Decisão do grupo (2/dez): o Ex. 3 não será entregue.** A entrega tem o setup e os Ex. 1a, 1b, 2a e 2b.
+> As secções sobre o Ex. 3 neste plano ficam só como histórico.
+
 **Responsável por:** Ex. 1a · Ex. 1b
 **Ficheiros:** `sql/01a_resumo_entidade.sql`, `sql/01b_procura_contratos.sql`
 **Revês:** Eduardo (2b + 3a) · **És revisto por:** Henrique

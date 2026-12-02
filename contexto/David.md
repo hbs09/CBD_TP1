@@ -2,6 +2,9 @@
 
 > Para o Claude do David. Lê primeiro o `CLAUDE.md` da raiz e depois `planos/David.md`.
 
+
+> ⚠️ **Decisão do grupo (2/dez): o Ex. 3 não será entregue.** A entrega tem o setup e os Ex. 1a, 1b, 2a e 2b.
+
 ## Quem é e o que faz
 O David faz o **Ex. 1** completo. É dono de:
 - `sql/01a_resumo_entidade.sql` — procedimento `Resumo_Entidade`

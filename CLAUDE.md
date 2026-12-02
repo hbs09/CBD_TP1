@@ -34,11 +34,14 @@ O grupo aprende **escrevendo o código à mão**. Por isso:
 
 ## 2. Equipa e responsabilidades
 
+> ⚠️ **Decisão do grupo (2/dez): o Ex. 3 não será entregue.** A entrega tem o setup e os Ex. 1a, 1b, 2a e 2b.
+> Não proponhas nem escrevas código para o Ex. 3. Os ficheiros `planos/Ex3_ideia.md` e `planos/Guia_3a_Eduardo.md` estão **cancelados** (só histórico).
+
 | Pessoa | Exercícios | Ficheiros (só esta pessoa edita) |
 |---|---|---|
-| **Henrique** (organizador) | Setup · 2a · 3b · junção final | `sql/00_setup.sql`, `sql/02a_trigger_total.sql`, `sql/03b_trigger_grupo.sql`, `entrega/*` |
+| **Henrique** (organizador) | Setup · 2a · junção final | `sql/00_setup.sql`, `sql/02a_trigger_total.sql`, `entrega/*` |
 | **David** | 1a · 1b | `sql/01a_resumo_entidade.sql`, `sql/01b_procura_contratos.sql` |
-| **Eduardo** | 2b · 3a | `sql/02b_trigger_auditoria.sql`, `sql/03a_pacote_grupo.sql` |
+| **Eduardo** | 2b | `sql/02b_trigger_auditoria.sql` |
 
 **Regra de ouro:** só envias código para os ficheiros da pessoa com quem estás a trabalhar.
 Se for preciso mudar algo no ficheiro de outra pessoa (ex. uma tabela no setup), escreve a alteração proposta e uma mensagem curta para a pessoa enviar ao dono do ficheiro.
@@ -98,7 +101,7 @@ Fonte: slides `CBD_cap_21`, `CBD_cap_22`, `cap23` e fichas `CBD_pcap21`–`CBD_p
   - `PROCEDIMENTO`: `id_procedimento NUMBER(38)`, `id_tipo_procedimento NUMBER(38)` (ambos `NOT NULL`), `centralizado CHAR(1)`, `compra_conjunta CHAR(1)`
   - Consequência: `id_procedimento` e `preco_contratual` **nunca são NULL** → no 2a e no 2b não é preciso tratar NULL nestas colunas
 - Campos S/N: `ecologico`, `centralizado`, `compra_conjunta`, `pme`
-- Ex. 1 **lê** de `C##_TP1_2627.*`; Ex. 2 e 3 **escrevem** nas cópias locais (`CONTRATO`, `PROCEDIMENTO`, …)
+- Ex. 1 **lê** de `C##_TP1_2627.*`; Ex. 2 **escreve** nas cópias locais (`CONTRATO`, `PROCEDIMENTO`)
 - **Nunca inventar colunas.** Se tiveres dúvidas sobre um tipo ou nome, pede ao aluno para correr `DESC C##_TP1_2627.<TABELA>` e colar o resultado
 
 ## 6. Convenções de código

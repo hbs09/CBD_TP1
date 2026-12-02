@@ -1,5 +1,7 @@
 # Guia para o Claude do Eduardo — Ex. 3a (pacote `PKG_MONITORIZACAO`)
 
+> ❌ **CANCELADO (2/dez).** O grupo decidiu não entregar o Ex. 3. Este ficheiro fica só como histórico — não seguir.
+
 > **Para o Claude:** este ficheiro diz **o que construir e como**. Segue também o `CLAUDE.md` (sobretudo a secção 0: código na conversa, **um passo de cada vez**, só avanças depois de o Eduardo dizer **"feito"**; e a secção 7: guiar o Git).
 > Contexto da ideia: `planos/Ex3_ideia.md`. Em caso de conflito, **este guia prevalece** (é mais recente).
 >

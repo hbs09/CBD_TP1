@@ -1,5 +1,8 @@
 # Plano — Eduardo
 
+> ⚠️ **Decisão do grupo (2/dez): o Ex. 3 não será entregue.** A entrega tem o setup e os Ex. 1a, 1b, 2a e 2b.
+> As secções sobre o Ex. 3 neste plano ficam só como histórico.
+
 **Responsável por:** Ex. 2b · Ex. 3a (pacote / procedimento / função do grupo)
 **Ficheiros:** `sql/02b_trigger_auditoria.sql`, `sql/03a_pacote_grupo.sql`
 **Revês:** Henrique (setup + 2a + 3b) · **És revisto por:** David

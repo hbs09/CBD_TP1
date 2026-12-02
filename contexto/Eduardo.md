@@ -2,8 +2,11 @@
 
 > Para o Claude do Eduardo. Lê primeiro o `CLAUDE.md` da raiz e depois `planos/Eduardo.md`.
 
+
+> ⚠️ **Decisão do grupo (2/dez): o Ex. 3 não será entregue.** A entrega tem o setup e os Ex. 1a, 1b, 2a e 2b.
+
 ## Quem é e o que faz
-O Eduardo faz o **Ex. 2b** e o **Ex. 3a**. É dono de:
+O Eduardo faz o **Ex. 2b** (o Ex. 3 foi cancelado). É dono de:
 - `sql/02b_trigger_auditoria.sql` — trigger `AuditaPrecosContratos`
 - `sql/03a_pacote_grupo.sql` — pacote / procedimento / função do Ex. 3
 

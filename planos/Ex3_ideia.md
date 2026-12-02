@@ -1,5 +1,7 @@
 # Ex. 3 — Monitorização de ajustes diretos
 
+> ❌ **CANCELADO (2/dez).** O grupo decidiu não entregar o Ex. 3. Este ficheiro fica só como histórico — não seguir.
+
 > **Atualização 2/dez:** nome do pacote = `PKG_MONITORIZACAO`; `Gerar_Alertas` **sem parâmetros**; o pacote lê das **cópias**. Guia detalhado do 3a: [`Guia_3a_Eduardo.md`](Guia_3a_Eduardo.md).
 
 > Ideia aprovada pelos três. Este ficheiro explica **o problema**, **a solução** e **quem faz o quê**.

@@ -2,6 +2,9 @@
 
 > Para o Claude do Henrique. Lê primeiro o `CLAUDE.md` da raiz e depois `planos/Henrique.md`.
 
+
+> ⚠️ **Decisão do grupo (2/dez): o Ex. 3 não será entregue.** A entrega tem o setup e os Ex. 1a, 1b, 2a e 2b.
+
 ## Quem é e o que faz
 O Henrique organiza o grupo e o repositório. É dono de:
 - `sql/00_setup.sql` — base comum de todos (**bloqueia o Eduardo** → prioridade máxima)
