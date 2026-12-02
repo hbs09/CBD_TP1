@@ -92,3 +92,13 @@ BEGIN
     Resumo_Entidade('XYZ inexistente');
 END;
 /
+
+-- Teste 4: empresa adjudicatária (testa o outro papel e o NIF a NULL)
+-- Esperado: 2 entidades
+--   PETROGAL, S.A. (ID 263, NIF "-"): 2 contratos como adjudicatário, 54.598,75
+--   Petrogal, S.A. (ID 123): 59 contratos como adjudicatário, 13.413.578,76
+--   ambas com 0 / 0,00 como adjudicante
+BEGIN
+    Resumo_Entidade('petrogal');
+END;
+/
