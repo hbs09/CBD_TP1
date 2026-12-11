@@ -3,30 +3,16 @@
 
 SET SERVEROUTPUT ON;
 
--- UPDATE: só regista se o preço mudou efetivamente
 CREATE OR REPLACE TRIGGER AuditaPrecosContratos
-AFTER UPDATE OF preco_contratual ON CONTRATO
+AFTER UPDATE OF preco_contratual OR DELETE ON CONTRATO
 FOR EACH ROW
-WHEN (OLD.preco_contratual <> NEW.preco_contratual)
+WHEN (NEW.id_contrato IS NULL OR OLD.preco_contratual <> NEW.preco_contratual)
 BEGIN
     INSERT INTO REGISTA_ALTERACOES_PRECOS
         (id_contrato, objeto, preco_antigo, novo_preco, data_alteracao)
     VALUES
         (:OLD.id_contrato, :OLD.objeto, :OLD.preco_contratual,
          :NEW.preco_contratual, SYSDATE);
-END;
-/
-
--- DELETE: regista os valores anteriores, com novo_preco NULL
-CREATE OR REPLACE TRIGGER AuditaPrecosContratos_DEL
-AFTER DELETE ON CONTRATO
-FOR EACH ROW
-BEGIN
-    INSERT INTO REGISTA_ALTERACOES_PRECOS
-        (id_contrato, objeto, preco_antigo, novo_preco, data_alteracao)
-    VALUES
-        (:OLD.id_contrato, :OLD.objeto, :OLD.preco_contratual,
-         NULL, SYSDATE);
 END;
 /
 
